@@ -21,6 +21,9 @@ RUN a2enmod deflate
 RUN a2enmod filter
 # Pass CI_ENV from the container environment to PHP, so CI_ENV=production in .env hides PHP errors from users
 RUN echo 'PassEnv CI_ENV' > /etc/apache2/conf-enabled/jorani-env.conf
+# Behind the HTTPS proxy (Caddy) the request reaches Apache as plain http. When the proxy says the visitor
+# used https, set HTTPS=on so config.php builds https:// links. Direct http visits are unaffected.
+RUN echo 'SetEnvIf X-Forwarded-Proto "^https$" HTTPS=on' > /etc/apache2/conf-enabled/proxy-https.conf
 RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 WORKDIR /var/www/html
 COPY --from=composer /app/legacy/vendor ./legacy/vendor
