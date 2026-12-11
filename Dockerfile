@@ -19,6 +19,8 @@ RUN a2enmod rewrite
 RUN a2enmod headers
 RUN a2enmod deflate
 RUN a2enmod filter
+# Pass CI_ENV from the container environment to PHP, so CI_ENV=production in .env hides PHP errors from users
+RUN echo 'PassEnv CI_ENV' > /etc/apache2/conf-enabled/jorani-env.conf
 RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 WORKDIR /var/www/html
 COPY --from=composer /app/legacy/vendor ./legacy/vendor

@@ -114,7 +114,6 @@ class Gcal_api
             $raw = curl_exec($ch);
             $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
             $err = curl_error($ch);
-            curl_close($ch);
             if ($raw === false) {
                 $code = 0;
             }
