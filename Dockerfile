@@ -1,4 +1,4 @@
-FROM composer as composer
+FROM composer:2 AS composer
 WORKDIR /app/legacy
 COPY legacy/composer.json legacy/composer.lock ./
 RUN composer install --ignore-platform-reqs --no-dev
@@ -23,4 +23,5 @@ RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 WORKDIR /var/www/html
 COPY --from=composer /app/legacy/vendor ./legacy/vendor
 COPY . .
-RUN chown www-data legacy/application/logs
+RUN mkdir -p legacy/local/upload \
+    && chown -R www-data legacy/application/logs legacy/application/cache legacy/local/upload
